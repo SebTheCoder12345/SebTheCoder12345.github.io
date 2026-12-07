@@ -76,12 +76,12 @@ const SITE = {
       id: "economics",
       nav: "Economics",
       title: "ECONOMICS",
-      intro: "Second-year master's student in economics. First time as a TA, for Introduction to Microeconomics, and working on my thesis.",
+      intro: "Second-year master's student in economics. First time as a TA, and working on my thesis.",
       cards: [
         {
           eyebrow: "TEACHING",
-          title: "Intro to Microeconomics",
-          text: "I'm the TA for this course: six weekly seminars (TPs) this semester.",
+          title: "Teaching assistant",
+          text: "My first time as a TA: six weekly seminars (TPs) this semester.",
         },
         {
           eyebrow: "RESEARCH",
@@ -151,7 +151,7 @@ const SITE = {
   aboutTitle: "ABOUT ME",
   about: [
     "I'm Sébastien, a master's student in economics. I split my time between economics, tennis and building things on the web.",
-    "In economics I lead the Introduction to Microeconomics seminars and I'm working on my master's thesis. On court I'm a ranked player, I coach as a J+S Moniteur, and I'm working toward my Entraîneur C.",
+    "In economics I'm a TA and I'm working on my master's thesis. On court I'm a ranked player, I coach as a J+S Moniteur, and I'm working toward my Entraîneur C.",
     "In between, I build side-projects like Raststop, and right now I'm reading Poor Economics.",
   ],
 
