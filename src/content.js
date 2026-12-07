@@ -69,8 +69,7 @@ const SITE = {
         {
           eyebrow: "THE MENTAL GAME",
           title: "Mindset first",
-          text: "My next read is The Inner Game of Tennis (W. Timothy Gallwey). Before that:",
-          list: ["Mindset (Carol Dweck)", "USTA Mental Skills and Drills Handbook", "Relentless (Tim Grover)"],
+          text: "My next read is The Inner Game of Tennis (W. Timothy Gallwey).",
           color: "#ff9de2",
         },
         {
