@@ -24,9 +24,7 @@ const SITE = {
 
   // The small pills under the hero card
   stats: [
-    { value: "6", label: "micro seminars", href: "/#economics" },
     { value: "1", label: "live web app", href: "/#projects" },
-    { value: "18", label: "books on the shelf", href: "/#books" },
   ],
 
   // Social links (nav, hero buttons, footer).
@@ -125,41 +123,13 @@ const SITE = {
       id: "books",
       nav: "Books",
       title: "BOOKS",
-      intro: "18 books across economics, tennis, habits, mindset, sleep and security.",
-      columns: 3,
+      intro: "What I'm reading right now.",
+      columns: 1,
       cards: [
         {
-          eyebrow: "ECONOMICS",
-          title: "Think like an economist",
-          list: ["Freakonomics (Levitt & Dubner)", "Think Like a Freak (Levitt & Dubner)", "Poor Economics (Banerjee & Duflo)", "Econometrics for Dummies (Pedace)"],
-        },
-        {
-          eyebrow: "TENNIS & SPORT",
-          title: "On court",
-          list: ["Tennis Anatomy (Roetert & Kovacs)", "Tennis Training (Kovacs & Chandler)", "USTA Mental Skills and Drills Handbook (Gould & Lauer)", "Relentless (Tim Grover)"],
-          color: "#ff9de2",
-        },
-        {
-          eyebrow: "PRODUCTIVITY",
-          title: "Habits & focus",
-          list: ["Atomic Habits (James Clear)", "Deep Work (Cal Newport)", "The War of Art (Steven Pressfield)"],
-        },
-        {
-          eyebrow: "MINDSET",
-          title: "Head game",
-          list: ["Mindset (Carol Dweck)", "You Are a Badass (Jen Sincero)", "Tell Yourself a Better Lie (Marisa Peer)", "Grow the F*ck Up (Sarah Knight)"],
-          color: "#ff9de2",
-        },
-        {
-          eyebrow: "SLEEP & HEALTH",
-          title: "Recovery",
-          list: ["Why We Sleep (Matthew Walker)", "Sleep Drink Breathe (Michael Breus)"],
-        },
-        {
-          eyebrow: "CYBERSECURITY",
-          title: "Stay safe",
-          list: ["Go Hack Yourself (Bryson Payne)"],
-          color: "#ff9de2",
+          eyebrow: "CURRENTLY READING",
+          title: "Poor Economics",
+          text: "by Abhijit Banerjee & Esther Duflo.",
         },
       ],
     },
@@ -182,7 +152,7 @@ const SITE = {
   about: [
     "I'm Sébastien, a master's student in economics. I split my time between economics, tennis and building things on the web.",
     "In economics I lead the Introduction to Microeconomics seminars and I'm working on my master's thesis. On court I'm a ranked player, I coach as a J+S Moniteur, and I'm working toward my Entraîneur C.",
-    "In between, I build side-projects like Raststop, and I keep a library of the books that shape how I study, play and work.",
+    "In between, I build side-projects like Raststop, and right now I'm reading Poor Economics.",
   ],
 
   // ── The two big link cards near the bottom ──
