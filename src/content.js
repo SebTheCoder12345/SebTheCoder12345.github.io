@@ -58,7 +58,7 @@ const SITE = {
         {
           eyebrow: "PLAYING",
           title: "Ranked player",
-          text: "I play competitively on the Swiss Tennis ranking. Matches are where everything I read and train gets tested.",
+          text: "I play competitively on the Swiss Tennis ranking.",
         },
         {
           eyebrow: "COACHING",
