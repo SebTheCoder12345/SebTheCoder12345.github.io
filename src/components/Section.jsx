@@ -7,7 +7,7 @@ function Card({ card, index }) {
   const external = card.href && /^https?:/.test(card.href);
   const Tag = card.href ? motion.a : motion.div;
   return (
-    <FadeIn delay={0.1 + index * 0.08} className="h-full">
+    <FadeIn delay={0.1 + index * 0.08} className={card.wide ? "h-full md:col-span-full" : "h-full"}>
       <Tag
         href={card.href}
         target={external ? "_blank" : undefined}

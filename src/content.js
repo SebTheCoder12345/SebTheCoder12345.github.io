@@ -44,7 +44,7 @@ const SITE = {
 
   // ── Sections. Each one gets a nav link and a block on the home page. ──
   // Card fields: eyebrow (small gold label), title, text, list (bullet points),
-  // href (makes the card a link), linkLabel, color (accent, e.g. "#ff9de2")
+  // href (makes the card a link), linkLabel, color (accent, e.g. "#ff9de2"), wide (spans the whole row)
   // columns: 2 (default) or 3
   sections: [
     {
@@ -100,6 +100,13 @@ const SITE = {
           eyebrow: "THE STUDENTS",
           title: "Questions welcome",
           text: "I keep a running list of the questions students ask, so each seminar gets clearer than the last.",
+        },
+        {
+          eyebrow: "CERTIFICATE · DUKE UNIVERSITY",
+          title: "Data Visualization & Transformation with R",
+          text: "Coursera course by Duke University, completed in December 2026 with 95.5%. Tidyverse, ggplot2 and reproducible reports with Quarto.",
+          wide: true, // spans the whole row
+          color: "#ff9de2",
         },
       ],
     },
