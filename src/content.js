@@ -90,15 +90,7 @@ const SITE = {
         {
           eyebrow: "TEACHING",
           title: "Intro to Microeconomics",
-          text: "Six seminars this semester:",
-          list: [
-            "TP1: Methodology, elasticity",
-            "TP2: Technology & production costs, supply",
-            "TP3: Equilibrium and surplus",
-            "TP4: Welfare, policy, price discrimination, monopoly",
-            "TP5: Oligopoly, game theory & Nash, public goods",
-            "TP6: Externalities, information asymmetry",
-          ],
+          text: "I'm the TA for this course: six weekly seminars (TPs) this semester.",
         },
         {
           eyebrow: "RESEARCH",
