@@ -81,7 +81,7 @@ const SITE = {
         {
           eyebrow: "TEACHING",
           title: "Teaching assistant",
-          text: "My first time as a TA: six weekly seminars (TPs) this semester.",
+          text: "My first time as a TA: six weekly seminars (TPs) this semester. I'm trying to make economics fun and understandable for everyone.",
         },
         {
           eyebrow: "RESEARCH",
