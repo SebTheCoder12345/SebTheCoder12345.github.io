@@ -101,8 +101,8 @@ const SITE = {
         {
           eyebrow: "INTERESTS",
           title: "Development & data",
-          text: "Development economics, and the econometrics to test the ideas:",
-          list: ["Poor Economics (Banerjee & Duflo)", "Freakonomics & Think Like a Freak", "Econometrics for Dummies"],
+          text: "Development economics, and the econometrics to test the ideas. I'm currently reading:",
+          list: ["Poor Economics (Banerjee & Duflo)"],
           color: "#ff9de2",
         },
         {
