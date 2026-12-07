@@ -76,7 +76,7 @@ const SITE = {
       id: "economics",
       nav: "Economics",
       title: "ECONOMICS",
-      intro: "I'm doing a master's in economics. I lead the weekly seminars (TPs) for Introduction to Microeconomics, and I'm working on my thesis.",
+      intro: "Second-year master's student in economics. First time as a TA, for Introduction to Microeconomics, and working on my thesis.",
       cards: [
         {
           eyebrow: "TEACHING",
