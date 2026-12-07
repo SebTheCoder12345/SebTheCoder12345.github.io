@@ -55,7 +55,8 @@ export default function Hero() {
               </FadeIn>
 
               <motion.h1
-                className="text-7xl sm:text-8xl lg:text-9xl font-extrabold text-white leading-none"
+                // Scales with the screen so a long name (SÉBASTIEN) always fits inside the card.
+                className="text-[clamp(2.25rem,10.5vw,6.5rem)] font-extrabold text-white leading-none"
                 style={{
                   fontFamily: "var(--font-display-primary)",
                   letterSpacing: "-0.02em",

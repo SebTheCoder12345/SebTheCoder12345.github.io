@@ -5,8 +5,8 @@
 
 const SITE = {
   // Browser tab title and search description
-  title: "Seb – Economics, Tennis & Side-Projects",
-  description: "Seb's corner of the internet: a master's in economics, competitive tennis, side-projects and books.",
+  title: "Sébastien – Economics, Tennis & Side-Projects",
+  description: "Sébastien's corner of the internet: a master's in economics, competitive tennis, side-projects and books.",
 
   // Background video behind the whole site (an .mp4 in public/assets/).
   // Current: "Lake and mountains under clouds" by Nicky Pe on Pexels (free licence),
@@ -14,12 +14,12 @@ const SITE = {
   background: "/assets/lake-loop.mp4",
 
   // ── Hero (top of the home page) ──
-  name: "SEB",
+  name: "SÉBASTIEN",
   tagline: "ECONOMICS · TENNIS · CODE",
   intro: "Master's student in economics and TA. I play tennis and build things for the web.",
 
   // Optional photo: put an image in the public/ folder and fill this in, e.g.
-  // photo: { src: "/me.jpg", alt: "Seb on court", caption: "match point" },
+  // photo: { src: "/me.jpg", alt: "Sébastien on court", caption: "match point" },
   photo: null,
 
   // The small pills under the hero card
@@ -180,7 +180,7 @@ const SITE = {
   // ── About me ──
   aboutTitle: "ABOUT ME",
   about: [
-    "I'm Seb, a master's student in economics. I split my time between economics, tennis and building things on the web.",
+    "I'm Sébastien, a master's student in economics. I split my time between economics, tennis and building things on the web.",
     "In economics I lead the Introduction to Microeconomics seminars and I'm working on my master's thesis. On court I'm a ranked player, I coach as a J+S Moniteur, and I'm working toward my Entraîneur C.",
     "In between, I build side-projects like Raststop, and I keep a library of the books that shape how I study, play and work.",
   ],
