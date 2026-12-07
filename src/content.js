@@ -76,12 +76,12 @@ const SITE = {
       id: "economics",
       nav: "Economics",
       title: "ECONOMICS",
-      intro: "Second-year master's student in economics. First time as a TA, and working on my thesis.",
+      intro: "Second-year master's student in economics. First time as a TA, and working on my thesis. Beyond all that, I'm trying to make economics fun and understandable for everyone.",
       cards: [
         {
           eyebrow: "TEACHING",
           title: "Teaching assistant",
-          text: "My first time as a TA: six weekly seminars (TPs) this semester. I'm trying to make economics fun and understandable for everyone.",
+          text: "My first time as a TA: six weekly seminars (TPs) this semester.",
         },
         {
           eyebrow: "RESEARCH",
