@@ -16,7 +16,7 @@ const SITE = {
   // ── Hero (top of the home page) ──
   name: "SEB",
   tagline: "ECONOMICS · TENNIS · CODE",
-  intro: "Master's student in economics. I lead microeconomics seminars, play ranked tennis and build things for the web.",
+  intro: "Master's student in economics and TA. I play tennis and build things for the web.",
 
   // Optional photo: put an image in the public/ folder and fill this in, e.g.
   // photo: { src: "/me.jpg", alt: "Seb on court", caption: "match point" },
