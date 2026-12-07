@@ -72,12 +72,6 @@ const SITE = {
           text: "My next read is The Inner Game of Tennis (W. Timothy Gallwey).",
           color: "#ff9de2",
         },
-        {
-          eyebrow: "THE BODY",
-          title: "Train like a player",
-          text: "Strength, movement and injury prevention for tennis:",
-          list: ["Tennis Anatomy (Roetert & Kovacs)", "Tennis Training (Kovacs & Chandler)"],
-        },
       ],
     },
     {
