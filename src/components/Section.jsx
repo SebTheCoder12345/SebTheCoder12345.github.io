@@ -62,7 +62,9 @@ export default function Section({ section }) {
   const grid =
     section.columns === 3
       ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      : "grid grid-cols-1 md:grid-cols-2 gap-6";
+      : section.columns === 1
+        ? "grid grid-cols-1 gap-6 max-w-4xl mx-auto"
+        : "grid grid-cols-1 md:grid-cols-2 gap-6";
 
   return (
     <section ref={ref} id={section.id} className="py-32 relative overflow-hidden" style={{ scrollMarginTop: "64px" }}>

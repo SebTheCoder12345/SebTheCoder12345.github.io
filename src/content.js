@@ -6,7 +6,7 @@
 const SITE = {
   // Browser tab title and search description
   title: "Seb – Economics, Tennis & Side-Projects",
-  description: "Seb's corner of the internet: economics teaching, tennis coaching, side-projects and books.",
+  description: "Seb's corner of the internet: a master's in economics, competitive tennis, side-projects and books.",
 
   // Background video behind the whole site (an .mp4 in public/assets/).
   // Current: "Lake and mountains under clouds" by Nicky Pe on Pexels (free licence),
@@ -16,7 +16,7 @@ const SITE = {
   // ── Hero (top of the home page) ──
   name: "SEB",
   tagline: "ECONOMICS · TENNIS · CODE",
-  intro: "I teach microeconomics, coach tennis and build side-projects for the web. I read about all three.",
+  intro: "Master's student in economics. I lead microeconomics seminars, play ranked tennis and build things for the web.",
 
   // Optional photo: put an image in the public/ folder and fill this in, e.g.
   // photo: { src: "/me.jpg", alt: "Seb on court", caption: "match point" },
@@ -25,7 +25,7 @@ const SITE = {
   // The small pills under the hero card
   stats: [
     { value: "6", label: "micro seminars", href: "/#economics" },
-    { value: "2", label: "live side-projects", href: "/#projects" },
+    { value: "1", label: "live web app", href: "/#projects" },
     { value: "18", label: "books on the shelf", href: "/#books" },
   ],
 
@@ -39,8 +39,8 @@ const SITE = {
   marquee: {
     title: "What I spend my time on",
     items: [
-      "MICROECONOMICS", "TENNIS COACHING", "ECONOMETRICS", "DEVELOPMENT ECONOMICS",
-      "THREE.JS", "WEB APPS", "MENTAL GAME", "BOOKS",
+      "MICROECONOMICS", "COMPETITIVE TENNIS", "ECONOMETRICS", "DEVELOPMENT ECONOMICS",
+      "J+S COACHING", "WEB APPS", "MENTAL GAME", "BOOKS",
     ],
   },
 
@@ -53,17 +53,17 @@ const SITE = {
       id: "tennis",
       nav: "Tennis",
       title: "TENNIS",
-      intro: "On court I coach players and plan sessions. Off court I'm working through the Entraîneur C coaching qualification.",
+      intro: "I'm a ranked player first. I also coach as a J+S Moniteur, and I'm working toward the Entraîneur C qualification.",
       cards: [
         {
-          eyebrow: "COACHING",
-          title: "Players & sessions",
-          text: "Planning sessions, following my players and building up a library of drills I can reuse.",
+          eyebrow: "PLAYING",
+          title: "Ranked player",
+          text: "I play competitively on the Swiss Tennis ranking. Matches are where everything I read and train gets tested.",
         },
         {
-          eyebrow: "QUALIFICATION",
-          title: "Entraîneur C",
-          text: "Working toward the Entraîneur C coaching certificate.",
+          eyebrow: "COACHING",
+          title: "Moniteur J+S",
+          text: "I coach as a Jeunesse+Sport monitor, and I'm working toward the next step: the Entraîneur C qualification.",
           color: "#ff9de2",
         },
         {
@@ -85,7 +85,7 @@ const SITE = {
       id: "economics",
       nav: "Economics",
       title: "ECONOMICS",
-      intro: "I lead the weekly seminars (TPs) for Introduction to Microeconomics, and I'm working on my thesis.",
+      intro: "I'm doing a master's in economics. I lead the weekly seminars (TPs) for Introduction to Microeconomics, and I'm working on my thesis.",
       cards: [
         {
           eyebrow: "TEACHING",
@@ -102,7 +102,7 @@ const SITE = {
         },
         {
           eyebrow: "RESEARCH",
-          title: "Thesis in progress",
+          title: "Master's thesis",
           text: "Collecting papers, methods and ideas as I go. More here soon.",
           color: "#ff9de2",
         },
@@ -125,32 +125,14 @@ const SITE = {
       nav: "Side-Projects",
       title: "SIDE-PROJECTS",
       intro: "Things I build in my spare time.",
+      columns: 1,
       cards: [
         {
           eyebrow: "LIVE · WEB APP",
           title: "Raststop",
-          text: "Find motorway rest stops along your route: what's open, where to eat at night, and playgrounds for the kids.",
+          text: "Finds the best motorway stop on your route, on your side of the road: food, fast charging, playgrounds, opening hours when you arrive, and hotels for the night. Covers Switzerland and eight neighbouring countries.",
           href: "https://raststop.vercel.app",
           linkLabel: "Open Raststop ↗",
-        },
-        {
-          eyebrow: "LIVE · THREE.JS",
-          title: "Geneva 3D",
-          text: "An explorable 3D recreation of Geneva's waterfront (the Rade, Jardin Anglais, Pont du Mont-Blanc and the Jet d'Eau), built from swisstopo and OpenStreetMap data.",
-          href: "https://sebthecoder12345.github.io/geneva/",
-          linkLabel: "Explore Geneva 3D ↗",
-          color: "#ff9de2",
-        },
-        {
-          eyebrow: "IN THE WORKS",
-          title: "Roblox",
-          text: "A Roblox game, in progress.",
-          color: "#ff9de2",
-        },
-        {
-          eyebrow: "IN THE WORKS",
-          title: "My Mobility",
-          text: "Another project on the go.",
         },
       ],
     },
@@ -201,27 +183,27 @@ const SITE = {
   // ── Featured block: a live embed (or image) beside some text. Set to null to hide. ──
   featured: {
     eyebrow: "FEATURED",
-    title: "Geneva in 3D",
-    embed: "https://sebthecoder12345.github.io/geneva/", // or use image: "/something.jpg"
+    title: "Raststop",
+    image: "/assets/raststop.jpg", // or embed: "https://..." for a live page (Raststop blocks embedding)
     paragraphs: [
-      "Geneva's waterfront, rebuilt in the browser from open data: swisstopo terrain, aerial photos and 3D buildings, plus trees and bridges from OpenStreetMap.",
-      "Walk the Rade, cross the Pont du Mont-Blanc and find the Jet d'Eau.",
+      "Tell it where you're going and what you need, like a McDonald's, a fast charger or a playground, and it picks the right stop on your side of the motorway.",
+      "It checks opening hours for when you'll actually get there, and finds hotels near the exits on long drives.",
     ],
-    link: { href: "https://sebthecoder12345.github.io/geneva/", label: "Open it full screen ↗" },
+    link: { href: "https://raststop.vercel.app", label: "Open Raststop ↗" },
   },
 
   // ── About me ──
   aboutTitle: "ABOUT ME",
   about: [
-    "I'm Seb. I split my time between economics, tennis and building things on the web.",
-    "In economics I lead the Introduction to Microeconomics seminars and I'm working on my thesis. On court I coach, and I'm working toward my Entraîneur C.",
-    "In between, I build side-projects like Raststop and Geneva 3D, and I keep a library of the books that shape how I teach, coach and work.",
+    "I'm Seb, a master's student in economics. I split my time between economics, tennis and building things on the web.",
+    "In economics I lead the Introduction to Microeconomics seminars and I'm working on my master's thesis. On court I'm a ranked player, I coach as a J+S Moniteur, and I'm working toward my Entraîneur C.",
+    "In between, I build side-projects like Raststop, and I keep a library of the books that shape how I study, play and work.",
   ],
 
   // ── The two big link cards near the bottom ──
   cta: [
     { href: "/#contact", eyebrow: "GET IN TOUCH", title: "SAY HELLO →", text: "Questions about tennis, economics or a project? Reach out." },
-    { href: "https://github.com/SebTheCoder12345", eyebrow: "SEE THE CODE", eyebrowColor: "#ff9de2", hoverBorder: "rgba(255,157,226,0.5)", title: "GITHUB →", text: "Raststop, Geneva 3D and whatever I'm building next." },
+    { href: "https://github.com/SebTheCoder12345", eyebrow: "SEE THE CODE", eyebrowColor: "#ff9de2", hoverBorder: "rgba(255,157,226,0.5)", title: "GITHUB →", text: "Raststop and whatever I'm building next." },
   ],
 
   // ── Footer ──
