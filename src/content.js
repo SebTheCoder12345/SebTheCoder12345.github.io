@@ -106,7 +106,7 @@ const SITE = {
           title: "Certificates & courses",
           list: [
             "Data Visualization & Transformation with R: Duke University (Coursera), completed December 2026 with 95.5%",
-            "AI Cybersecurity and Governance: Columbia Engineering (Columbia+), self-paced course",
+            "AI Cybersecurity and Governance: Columbia Engineering Executive Education (Columbia+), completed November 2026",
           ],
           wide: true, // spans the whole row
           color: "#ff9de2",
