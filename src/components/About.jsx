@@ -14,7 +14,7 @@ export default function About({ showPhoto = false }) {
       <motion.div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" style={{ opacity, y }}>
         <FadeIn>
           <div className="backdrop-blur-lg bg-black/45 p-6 rounded-3xl border border-white/10 inline-block mb-8">
-            <h2 className="text-6xl md:text-7xl font-extrabold text-white leading-tight" style={HEADING_STYLE}>
+            <h2 className="text-[clamp(2rem,9.5vw,3.75rem)] md:text-7xl font-extrabold text-white leading-tight" style={HEADING_STYLE}>
               <WordReveal text={SITE.aboutTitle || "ABOUT ME"} />
             </h2>
           </div>

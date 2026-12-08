@@ -73,7 +73,7 @@ export default function Section({ section }) {
         <FadeIn>
           <div className="text-center mb-12">
             <div className="backdrop-blur-lg bg-black/45 p-6 rounded-3xl border border-white/10 inline-block">
-              <h2 className="text-6xl md:text-7xl font-extrabold text-white leading-tight" style={HEADING_STYLE}>
+              <h2 className="text-[clamp(2rem,9.5vw,3.75rem)] md:text-7xl font-extrabold text-white leading-tight" style={HEADING_STYLE}>
                 <WordReveal text={section.title} />
               </h2>
             </div>
