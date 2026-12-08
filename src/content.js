@@ -94,12 +94,8 @@ const SITE = {
           title: "Development & data",
           text: "Development economics, and the econometrics to test the ideas. I'm currently reading:",
           list: ["Poor Economics (Banerjee & Duflo)"],
+          wide: true,
           color: "#ff9de2",
-        },
-        {
-          eyebrow: "THE STUDENTS",
-          title: "Questions welcome",
-          text: "I keep a running list of the questions students ask, so each seminar gets clearer than the last.",
         },
         {
           eyebrow: "LEARNING",
