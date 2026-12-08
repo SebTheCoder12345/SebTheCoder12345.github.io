@@ -29,3 +29,7 @@
   to { transform: translate(-100%); }
 }
 .animate-marquee-left { animation: marquee-left 40s linear infinite; }
+
+/* Sideways-scrolling tab strip without a visible scrollbar */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
