@@ -6,9 +6,9 @@ import { LINKS } from "./icons.js";
 const LINK_STYLE = { fontFamily: "var(--font-body)", textShadow: "0 2px 6px rgba(0,0,0,0.35)" };
 const CONTACT_STYLE = {
   fontFamily: "var(--font-body)",
-  background: "linear-gradient(135deg, #ffd98e, #ffb84d)",
-  color: "#241a05",
-  boxShadow: "0 4px 18px rgba(255,190,80,0.35)",
+  background: "linear-gradient(135deg, #d8b4fe, #a78bfa)",
+  color: "#1e1033",
+  boxShadow: "0 4px 18px rgba(167,139,250,0.4)",
 };
 const LOGO_STYLE = {
   fontFamily: "var(--font-display-primary)",
