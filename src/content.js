@@ -102,9 +102,12 @@ const SITE = {
           text: "I keep a running list of the questions students ask, so each seminar gets clearer than the last.",
         },
         {
-          eyebrow: "CERTIFICATE · DUKE UNIVERSITY",
-          title: "Data Visualization & Transformation with R",
-          text: "Coursera course by Duke University, completed in December 2026 with 95.5%. Tidyverse, ggplot2 and reproducible reports with Quarto.",
+          eyebrow: "LEARNING",
+          title: "Certificates & courses",
+          list: [
+            "Data Visualization & Transformation with R: Duke University (Coursera), completed December 2026 with 95.5%",
+            "AI Cybersecurity and Governance: Columbia Engineering (Columbia+), self-paced course",
+          ],
           wide: true, // spans the whole row
           color: "#ff9de2",
         },
