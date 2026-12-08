@@ -79,9 +79,10 @@ export default function Hero() {
               </FadeIn>
             </div>
 
+            {(SITE.stats || []).length > 0 && (
             <FadeIn delay={0.7}>
               <div className="flex flex-wrap gap-3 justify-center">
-                {(SITE.stats || []).map((stat, i) => (
+                {SITE.stats.map((stat, i) => (
                   <a key={i} href={stat.href} className={PILL}>
                     <span
                       className="font-bold text-sm"
@@ -94,6 +95,7 @@ export default function Hero() {
                 ))}
               </div>
             </FadeIn>
+            )}
 
             <FadeIn delay={0.9}>
               <div className="flex items-center gap-3 justify-center flex-wrap">

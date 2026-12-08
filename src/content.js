@@ -23,9 +23,7 @@ const SITE = {
   photo: null,
 
   // The small pills under the hero card
-  stats: [
-    { value: "1", label: "live web app", href: "/#projects" },
-  ],
+  stats: [],
 
   // Social links (nav, hero buttons, footer).
   // Names with icons: GitHub, LinkedIn, X, YouTube, Instagram, TikTok
@@ -110,22 +108,6 @@ const SITE = {
       ],
     },
     {
-      id: "projects",
-      nav: "Side-Projects",
-      title: "SIDE-PROJECTS",
-      intro: "Things I build in my spare time.",
-      columns: 1,
-      cards: [
-        {
-          eyebrow: "LIVE · WEB APP",
-          title: "Raststop",
-          text: "Finds the best motorway stop on your route, on your side of the road: food, fast charging, playgrounds, opening hours when you arrive, and hotels for the night. Covers Switzerland and eight neighbouring countries.",
-          href: "https://raststop.vercel.app",
-          linkLabel: "Open Raststop ↗",
-        },
-      ],
-    },
-    {
       id: "books",
       nav: "Books",
       title: "BOOKS",
@@ -142,29 +124,20 @@ const SITE = {
   ],
 
   // ── Featured block: a live embed (or image) beside some text. Set to null to hide. ──
-  featured: {
-    eyebrow: "FEATURED",
-    title: "Raststop",
-    image: "/assets/raststop.jpg", // or embed: "https://..." for a live page (Raststop blocks embedding)
-    paragraphs: [
-      "Tell it where you're going and what you need, like a McDonald's, a fast charger or a playground, and it picks the right stop on your side of the motorway.",
-      "It checks opening hours for when you'll actually get there, and finds hotels near the exits on long drives.",
-    ],
-    link: { href: "https://raststop.vercel.app", label: "Open Raststop ↗" },
-  },
+  featured: null,
 
   // ── About me ──
   aboutTitle: "ABOUT ME",
   about: [
     "I'm Sébastien, a master's student in economics. I split my time between economics, tennis and building things on the web.",
     "In economics I'm a TA and I'm working on my master's thesis. On court I'm a ranked player, I coach as a J+S Moniteur, and I'm working toward my Entraîneur C.",
-    "In between, I build side-projects like Raststop, and right now I'm reading Poor Economics.",
+    "In between, I build things for the web, and right now I'm reading Poor Economics.",
   ],
 
   // ── The two big link cards near the bottom ──
   cta: [
     { href: "/#contact", eyebrow: "GET IN TOUCH", title: "SAY HELLO →", text: "Questions about tennis, economics or a project? Reach out." },
-    { href: "https://github.com/SebTheCoder12345", eyebrow: "SEE THE CODE", eyebrowColor: "#ff9de2", hoverBorder: "rgba(255,157,226,0.5)", title: "GITHUB →", text: "Raststop and whatever I'm building next." },
+    { href: "https://github.com/SebTheCoder12345", eyebrow: "SEE THE CODE", eyebrowColor: "#ff9de2", hoverBorder: "rgba(255,157,226,0.5)", title: "GITHUB →", text: "Whatever I'm building next." },
   ],
 
   // ── Footer ──
