@@ -20,7 +20,7 @@ const SITE = {
 
   // Optional photo: put an image in the public/ folder and fill this in, e.g.
   // photo: { src: "/me.jpg", alt: "Sébastien on court", caption: "match point" },
-  photo: null,
+  photo: { src: "/me.jpg", alt: "Sébastien", caption: "that's me" },
 
   // The small pills under the hero card
   stats: [],
