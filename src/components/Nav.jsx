@@ -3,12 +3,10 @@ import { Link, useLocation } from "wouter";
 import SITE from "../content.js";
 import { LINKS } from "./icons.js";
 
-const LINK_STYLE = { fontFamily: "var(--font-body)", textShadow: "0 2px 6px rgba(0,0,0,0.35)" };
 const CONTACT_STYLE = {
-  fontFamily: "var(--font-body)",
   background: "linear-gradient(135deg, #d8b4fe, #a78bfa)",
   color: "#1e1033",
-  boxShadow: "0 4px 18px rgba(167,139,250,0.4)",
+  boxShadow: "0 4px 14px rgba(167,139,250,0.35)",
 };
 const LOGO_STYLE = {
   fontFamily: "var(--font-display-primary)",
@@ -51,7 +49,7 @@ export default function Nav() {
   const [location] = useLocation();
   const onHome = location === "/";
 
-  // Phone / tablet tabs: Home, every section, Contact.
+  // Menu tabs: Home, every section, Contact.
   const tabs = [
     { id: "top", label: "Home", href: "/" },
     ...sections.map((s) => ({ id: s.id, label: s.nav || s.title, href: "/#" + s.id })),
@@ -93,27 +91,37 @@ export default function Nav() {
             {SITE.name}
           </Link>
 
-          {/* Laptop and up: text links, gold Contact button, social icons */}
-          <div className="hidden lg:flex items-center gap-6">
-            {sections.map((s) => (
-              <a
-                key={s.id}
-                href={"/#" + s.id}
-                className="text-white/80 hover:text-[#ffd98e] font-semibold transition-colors"
-                style={LINK_STYLE}
-              >
-                {s.nav || s.title}
-              </a>
-            ))}
-            <a
-              href="/#contact"
-              className="font-bold px-5 py-2 rounded-full transition-transform hover:scale-105"
-              style={CONTACT_STYLE}
-            >
-              Contact
-            </a>
+          {/* Pill tabs at every size; the current one is highlighted, Contact is purple.
+              On a phone they slide sideways if they don't all fit. */}
+          <div
+            ref={stripRef}
+            className="flex min-w-0 items-center gap-1 lg:gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide"
+            style={{ touchAction: "manipulation" }}
+          >
+            {tabs.map((t) => {
+              const isActive = active === t.id;
+              const isContact = t.id === "contact";
+              const look = isContact
+                ? `font-bold hover:scale-105 ${isActive ? "ring-2 ring-white/70" : ""}`
+                : isActive
+                  ? "bg-white/20 text-white"
+                  : "text-white/50 hover:text-white/80";
+              return (
+                <a
+                  key={t.id}
+                  href={t.href}
+                  onClick={(e) => goTo(e, t.id)}
+                  data-active={isActive}
+                  className={`shrink-0 px-2.5 py-1 lg:px-4 lg:py-1.5 text-xs lg:text-sm font-semibold rounded-full transition-all duration-200 ${look}`}
+                  style={{ fontFamily: "var(--font-display-secondary)", ...(isContact ? CONTACT_STYLE : {}) }}
+                >
+                  {t.label}
+                </a>
+              );
+            })}
           </div>
 
+          {/* Laptop and up: social icons on the right */}
           <div className="hidden lg:flex items-center gap-4">
             {LINKS.map(({ name, href, Icon }) => (
               <a
@@ -125,28 +133,6 @@ export default function Nav() {
                 className="text-white/70 hover:text-white transition-colors drop-shadow-md"
               >
                 <Icon className="w-5 h-5" />
-              </a>
-            ))}
-          </div>
-
-          {/* Phone and tablet: pill tabs, the current one highlighted; slides sideways if they don't fit */}
-          <div
-            ref={stripRef}
-            className="lg:hidden flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap scrollbar-hide"
-            style={{ touchAction: "manipulation" }}
-          >
-            {tabs.map((t) => (
-              <a
-                key={t.id}
-                href={t.href}
-                onClick={(e) => goTo(e, t.id)}
-                data-active={active === t.id}
-                className={`shrink-0 px-2.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 ${
-                  active === t.id ? "bg-white/20 text-white" : "text-white/50 hover:text-white/80"
-                }`}
-                style={{ fontFamily: "var(--font-display-secondary)" }}
-              >
-                {t.label}
               </a>
             ))}
           </div>
