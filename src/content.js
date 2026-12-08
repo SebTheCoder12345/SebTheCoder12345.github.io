@@ -108,6 +108,20 @@ const SITE = {
       ],
     },
     {
+      id: "projects",
+      nav: "Side-Projects",
+      title: "SIDE-PROJECTS",
+      intro: "Things I build in my spare time.",
+      columns: 1,
+      cards: [
+        {
+          eyebrow: "CURRENTLY WORKING ON",
+          title: "A new web app",
+          text: "Something I'm building right now. More here once it's ready.",
+        },
+      ],
+    },
+    {
       id: "books",
       nav: "Books",
       title: "BOOKS",
