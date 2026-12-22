@@ -106,6 +106,21 @@ const SITE = {
           color: "#ff9de2",
         },
       ],
+      // The interactive poverty trap curve, shown under the cards. Delete this block to hide it.
+      explainer: {
+        eyebrow: "ECONOMICS IN 60 SECONDS",
+        title: "Can aid end poverty?",
+        messages: {
+          start: { heading: "Give some aid.", text: "This person is stuck on a low income. Drag the ball to the right, then let go." },
+          faded: { heading: "Not quite enough.", text: "The aid covered today's needs, but it couldn't change tomorrow's income. Try giving more." },
+          lasted: { heading: "That was enough.", text: "They could invest in school, health or a small business. Now each step pays for the next, without more aid." },
+          open: { heading: "No trap here.", text: "Even a very low income grows on its own. Aid just speeds it up." },
+        },
+        notes: {
+          withTrap: "Above the dashed line, income grows. Below it, income shrinks. If traps like this exist, one big push can do more than many small ones. Inspired by the book Poor Economics.",
+          withoutTrap: "Here the curve starts above the dashed line, so nobody gets stuck. Which curve is closer to real life? That's a big part of the debate about aid.",
+        },
+      },
     },
     {
       id: "projects",

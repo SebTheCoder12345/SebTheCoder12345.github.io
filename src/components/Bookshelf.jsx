@@ -78,6 +78,11 @@ export default function Bookshelf({ books, credit, fallback }) {
             <p className="leading-relaxed text-white/70" style={{ fontFamily: "var(--font-body)" }}>
               {book.text}
             </p>
+            {book.opinion && (
+              <p className="mt-4 text-lg font-medium leading-snug text-white" style={{ fontFamily: "var(--font-body)" }}>
+                “{book.opinion}”
+              </p>
+            )}
           </motion.div>
           <div className="absolute -top-2 right-5 flex gap-2 md:static md:mt-auto md:pt-6">
             <Arrow label="Previous book" path="M15 5l-7 7 7 7" onClick={() => step(-1)} />

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import Bookshelf from "./Bookshelf.jsx";
+import PovertyTrap from "./PovertyTrap.jsx";
 import { FadeIn, WordReveal, useSectionScroll, HEADING_STYLE, TEXT_SHADOW, GOLD } from "./motion.jsx";
 
 function Card({ card, index }) {
@@ -99,6 +100,11 @@ export default function Section({ section }) {
           </FadeIn>
         )}
         {section.books ? <Bookshelf books={section.books} credit={section.credit} fallback={cardGrid} /> : cardGrid}
+        {section.explainer && (
+          <div className="mt-6">
+            <PovertyTrap explainer={section.explainer} />
+          </div>
+        )}
       </motion.div>
     </section>
   );
