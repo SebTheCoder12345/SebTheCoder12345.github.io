@@ -125,15 +125,39 @@ const SITE = {
       id: "books",
       nav: "Books",
       title: "BOOKS",
-      intro: "What I'm reading right now.",
       columns: 1,
-      cards: [
+      // The 3D shelf. To add a book: put its cover in public/assets/books/ and copy a block.
+      // open: the one shown first. color and ink: the spine and its lettering.
+      // spine: only for long titles, splits the spine into lines. Sizes are in decimetres (2.1 = 21 cm).
+      books: [
         {
-          eyebrow: "CURRENTLY READING",
+          status: "JUST FINISHED",
+          title: "Contre l'oligarchie internationale",
+          text: "Le Manifeste de Paris, a collective book initiated by Gabriel Zucman.",
+          cover: "/assets/books/contre-l-oligarchie.jpg",
+          spine: ["Contre l'oligarchie", "internationale"],
+          color: "#f7f5f2", ink: "#cf1f33",
+          height: 2, width: 1.47, thickness: 0.26,
+        },
+        {
+          status: "READING NOW",
           title: "Poor Economics",
-          text: "by Abhijit Banerjee & Esther Duflo.",
+          text: "Abhijit Banerjee and Esther Duflo.",
+          cover: "/assets/books/poor-economics.jpg",
+          color: "#f1e8d2", ink: "#2a2a2a",
+          height: 2.1, width: 1.4, thickness: 0.34,
+          open: true,
+        },
+        {
+          status: "UP NEXT",
+          title: "The Inner Game of Tennis",
+          text: "W. Timothy Gallwey.",
+          cover: "/assets/books/inner-game-of-tennis.jpg",
+          color: "#dededc", ink: "#c9551f",
+          height: 1.97, width: 1.3, thickness: 0.26,
         },
       ],
+      credit: { text: "Covers from Open Library", href: "https://openlibrary.org" },
     },
   ],
 

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
+import Bookshelf from "./Bookshelf.jsx";
 import { FadeIn, WordReveal, useSectionScroll, HEADING_STYLE, TEXT_SHADOW, GOLD } from "./motion.jsx";
 
 function Card({ card, index }) {
@@ -55,7 +56,7 @@ function Card({ card, index }) {
   );
 }
 
-// One home-page section (Tennis, Economics, ...): big title, intro box, grid of cards.
+// One home-page section (Tennis, Economics, ...): big title, intro box, grid of cards or a bookshelf.
 export default function Section({ section }) {
   const ref = useRef(null);
   const { opacity, y } = useSectionScroll(ref);
@@ -65,6 +66,14 @@ export default function Section({ section }) {
       : section.columns === 1
         ? "grid grid-cols-1 gap-6 max-w-4xl mx-auto"
         : "grid grid-cols-1 md:grid-cols-2 gap-6";
+  const cards = section.cards || (section.books || []).map((b) => ({ eyebrow: b.status, title: b.title, text: b.text }));
+  const cardGrid = (
+    <div className={grid}>
+      {cards.map((card, i) => (
+        <Card key={i} card={card} index={i} />
+      ))}
+    </div>
+  );
 
   return (
     <section ref={ref} id={section.id} className="py-32 relative overflow-hidden" style={{ scrollMarginTop: "64px" }}>
@@ -89,11 +98,7 @@ export default function Section({ section }) {
             </p>
           </FadeIn>
         )}
-        <div className={grid}>
-          {(section.cards || []).map((card, i) => (
-            <Card key={i} card={card} index={i} />
-          ))}
-        </div>
+        {section.books ? <Bookshelf books={section.books} credit={section.credit} fallback={cardGrid} /> : cardGrid}
       </motion.div>
     </section>
   );
