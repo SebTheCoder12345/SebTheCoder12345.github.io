@@ -1,7 +1,7 @@
 # Seb's site
 
 Personal site: economics, tennis, side projects and books.
-Live at https://sebthecoder12345.github.io/
+Live at https://sebastien.veltsos.com/
 
 ## Edit the content
 
