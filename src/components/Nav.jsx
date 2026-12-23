@@ -15,7 +15,7 @@ const LOGO_STYLE = {
 };
 
 // Which tab is "current": the last section whose top has passed under the menu bar.
-// At the very top that's Home; at the very bottom it's Contact (the footer).
+// At the very top that's Home; at the very bottom it's Contact.
 // About has no tab, so nothing is highlighted there.
 function useActiveTab(ids, enabled) {
   const [active, setActive] = useState(enabled ? "top" : null);

@@ -148,3 +148,15 @@
  .g-txt{width:auto;padding:24px 20px 32px}
 }
 @media (prefers-reduced-motion:reduce){.g-stage{transition:none}}
+
+/* About + Contact: a steaming mug. Uses the same panel as Side-Projects, in peach. */
+.m-panel{display:flex;align-items:center;color:#2a160c;background:radial-gradient(80% 110% at 74% 40%,#ffd3b8,#f3a37c)}
+.m-panel .g-txt{width:47%;font-size:17.5px;line-height:1.55;text-shadow:none}
+.m-panel .g-txt h2{margin-bottom:22px}.m-panel p{margin-top:14px;max-width:29em}
+.m-panel .f-eye{color:#6b2a10;margin:28px 0 12px}
+.m-contact{scroll-margin-top:80px}
+.m-contact a,.m-contact button{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin:0 10px 10px 0;padding:14px 24px;border-radius:99px;background:#1c120b;color:#fff;font:700 17px var(--font-display-primary);transition:transform .2s}
+.m-contact a:hover,.m-contact button:hover{transform:translateY(-3px)}
+.m-contact svg{width:20px;height:20px}
+@media (max-width:1100px){.m-panel{height:600px}.m-panel .g-txt{width:50%;font-size:16px}}
+@media (max-width:767px){.m-panel{display:block;height:auto}.m-panel .g-stage{height:330px}.m-panel .g-txt{width:auto;padding:22px 22px 26px}.m-panel .g-txt h2{margin-bottom:16px}}

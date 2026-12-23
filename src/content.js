@@ -204,13 +204,10 @@ const SITE = {
     "In between, I build things for the web, and right now I'm reading Poor Economics.",
   ],
 
-  // ── The two big link cards near the bottom ──
-  cta: [
-    { href: "/#contact", eyebrow: "GET IN TOUCH", title: "SAY HELLO →", text: "Questions about tennis, economics or a project? Reach out." },
-    { href: "https://github.com/SebTheCoder12345", eyebrow: "SEE THE CODE", eyebrowColor: "#ff9de2", hoverBorder: "rgba(255,157,226,0.5)", title: "GITHUB →", text: "Whatever I'm building next." },
-  ],
+  // The three lines printed on the mug next to it
+  mug: ["HELLO", "I'm Sébastien", "Economics · Tennis · Side-projects"],
 
-  // ── Footer ──
+  // ── Contact, and the footer of the other pages ──
   footerText: "Economics, tennis and side-projects.",
   email: "", // e.g. "you@example.com". It shows behind a "click to reveal" button.
   contactText: "Find me on GitHub.", // shown when email is empty

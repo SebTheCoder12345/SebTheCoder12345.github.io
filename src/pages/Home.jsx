@@ -11,9 +11,7 @@ import Economics from "../components/Economics.jsx";
 import Projects from "../components/Projects.jsx";
 import Books from "../components/Books.jsx";
 import Featured from "../components/Featured.jsx";
-import About from "../components/About.jsx";
-import Cta from "../components/Cta.jsx";
-import Footer from "../components/Footer.jsx";
+import AboutMug from "../components/AboutMug.jsx";
 
 // Sections with their own design. All the others use the standard cards.
 const DESIGNS = { tennis: Tennis, economics: Economics, projects: Projects, books: Books };
@@ -45,9 +43,7 @@ export default function Home() {
           return <Design key={s.id} section={s} />;
         })}
         {SITE.featured && <Featured />}
-        <About />
-        {(SITE.cta || []).length ? <Cta /> : null}
-        <Footer />
+        <AboutMug />
       </div>
     </div>
   );
