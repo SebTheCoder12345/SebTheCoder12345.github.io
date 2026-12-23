@@ -46,7 +46,7 @@ export default function PostPage({ post }) {
                 </section>
               ))}
               <div className="mt-10 border-t border-white/15 pt-7">
-                <h2 className="text-lg font-bold text-white" style={DISPLAY}>Read more</h2>
+                <h2 className="text-lg font-bold text-white" style={DISPLAY}>Where this comes from</h2>
                 <ul className="mt-3 space-y-3">
                   {post.readMore.map((r) => (
                     <li key={r.label} className="leading-relaxed text-white/70">

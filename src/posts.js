@@ -28,9 +28,7 @@ export default [
       },
     ],
     readMore: [
-      { label: "Poor Economics", detail: "Abhijit Banerjee and Esther Duflo, the book behind the curve" },
-      { label: "Why do people stay poor?", detail: "A study in Bangladesh that found a trap, explained by the LSE", href: "https://www.lse.ac.uk/research/research-for-the-world/economics/why-do-people-stay-poor" },
-      { label: "Do Poverty Traps Exist?", detail: "Aart Kraay and David McKenzie on why these traps are rare", href: "https://www.aeaweb.org/articles?id=10.1257/jep.28.3.127" },
+      { label: "Poor Economics", detail: "By Abhijit Banerjee and Esther Duflo. I'm reading it now." },
     ],
   },
 ];
