@@ -37,7 +37,7 @@ export default function Marquee() {
   const items = (SITE.marquee?.items || []).map((k) => (typeof k === "string" ? { name: k } : k));
   const row = [...items, ...items];
   return (
-    <div className="w-full overflow-hidden backdrop-blur-lg bg-black/45 border-y border-white/10 py-6">
+    <div className="w-full overflow-hidden backdrop-blur-lg bg-[rgba(10,22,46,0.82)] border-y border-white/10 py-6">
       <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-black/80 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-black/80 to-transparent z-10 pointer-events-none" />
       <div className="text-center mb-3 -mt-1">

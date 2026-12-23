@@ -16,6 +16,7 @@ const LOGO_STYLE = {
 
 // Which tab is "current": the last section whose top has passed under the menu bar.
 // At the very top that's Home; at the very bottom it's Contact (the footer).
+// About has no tab, so nothing is highlighted there.
 function useActiveTab(ids, enabled) {
   const [active, setActive] = useState(enabled ? "top" : null);
   useEffect(() => {
@@ -55,7 +56,7 @@ export default function Nav() {
     ...sections.map((s) => ({ id: s.id, label: s.nav || s.title, href: "/#" + s.id })),
     { id: "contact", label: "Contact", href: "/#contact" },
   ];
-  const active = useActiveTab(tabs.map((t) => t.id).filter((id) => id !== "top"), onHome);
+  const active = useActiveTab([...sections.map((s) => s.id), "about", "contact"], onHome);
 
   // Keep the current tab visible in the strip when it scrolls sideways.
   const stripRef = useRef(null);
@@ -79,7 +80,7 @@ export default function Nav() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-md border-b border-white/10 shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[rgba(10,22,46,0.78)] backdrop-blur-md border-b border-white/10 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           <Link
@@ -95,7 +96,7 @@ export default function Nav() {
               On a phone they slide sideways if they don't all fit. */}
           <div
             ref={stripRef}
-            className="flex min-w-0 items-center gap-1 lg:gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide"
+            className="nav-tabs flex min-w-0 items-center gap-1 lg:gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide"
             style={{ touchAction: "manipulation" }}
           >
             {tabs.map((t) => {

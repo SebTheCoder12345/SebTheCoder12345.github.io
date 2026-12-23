@@ -22,8 +22,8 @@ const SITE = {
   // photo: { src: "/me.jpg", alt: "Sébastien on court", caption: "match point" },
   photo: { src: "/me.jpg", alt: "Sébastien", caption: "that's me" },
 
-  // The small pills under the hero card
-  stats: [],
+  // The big button on the first screen (delete it to hide the button)
+  heroButton: { label: "Try the 60-second explainer", href: "/#60-seconds" },
 
   // Social links (nav, hero buttons, footer).
   // Names with icons: GitHub, LinkedIn, X, YouTube, Instagram, TikTok
@@ -75,6 +75,8 @@ const SITE = {
       nav: "Economics",
       title: "ECONOMICS",
       intro: "Second-year master's student in economics. First time as a TA, and working on my thesis. Beyond all that, I'm trying to make economics fun and understandable for everyone.",
+      // The yellow highlighter goes over these, in this order. They must match the text exactly.
+      highlights: ["fun and understandable for everyone", "six weekly seminars", "Development economics", "Poor Economics", "95.5%"],
       cards: [
         {
           eyebrow: "TEACHING",

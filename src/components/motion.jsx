@@ -41,7 +41,7 @@ export function WordReveal({ text, className = "", delay = 0 }) {
             hidden: { opacity: 0, y: 20 },
             visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: delay + i * 0.08, ease: EASE } },
           }}
-          className="inline-block mr-[0.25em]"
+          className={"inline-block" + (i < words.length - 1 ? " mr-[0.25em]" : "")}
         >
           {word}
         </motion.span>

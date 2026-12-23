@@ -7,6 +7,7 @@ import AboutPage from "./pages/AboutPage.jsx";
 import PostPage from "./pages/PostPage.jsx";
 import POSTS from "./posts.js";
 import "./index.css";
+import "./look.css";
 
 document.title = SITE.title;
 document.querySelector('meta[name="description"]')?.setAttribute("content", SITE.description || "");
