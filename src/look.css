@@ -131,3 +131,20 @@
  .b-row,.many .b-row{margin:0 -20px;padding:8px 20px 4px}
 }
 @media (prefers-reduced-motion:reduce){.b-big,.b-big>div,.b-row button,.b-panel>.b-wash{animation:none;transition:none}}
+
+/* Side-Projects: a 3D gaming setup at night */
+.g-panel{position:relative;overflow:hidden;max-width:1216px;height:620px;margin:0 auto;border-radius:32px;padding:52px 60px;color:#fff;font-family:var(--font-body);background:linear-gradient(110deg,#150a4c,#1d1290);box-shadow:0 30px 60px -25px rgba(0,8,30,.8)}
+.g-stage{position:absolute;inset:0;opacity:0;transition:opacity .8s}.g-panel.ready .g-stage{opacity:1}
+.g-stage canvas{display:block;width:100%;height:100%}
+.g-txt{position:relative;pointer-events:none;width:48%;font-size:18px;line-height:1.5;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.g-txt h2{font:800 clamp(2.3rem,4.5vw,3.7rem)/1 var(--font-display-primary);white-space:nowrap;margin-bottom:14px}
+.g-txt .f-eye{margin-top:34px;letter-spacing:.2em}
+.g-txt h3{font:800 32px/1.15 var(--font-display-primary);margin:10px 0 8px}
+.g-txt h3+p{max-width:20em}
+@media (max-width:1100px){.g-panel{height:560px;padding:34px 32px}.g-txt .f-eye{margin-top:22px}}
+@media (max-width:767px){
+ .g-panel{height:auto;padding:0;border-radius:26px;background:#17123a}
+ .g-stage{position:relative;height:290px}.g-panel.flat .g-stage{display:none}
+ .g-txt{width:auto;padding:24px 20px 32px}
+}
+@media (prefers-reduced-motion:reduce){.g-stage{transition:none}}
