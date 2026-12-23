@@ -22,8 +22,9 @@ const SITE = {
   // photo: { src: "/me.jpg", alt: "Sébastien on court", caption: "match point" },
   photo: { src: "/me.jpg", alt: "Sébastien", caption: "that's me" },
 
-  // The big button on the first screen (delete it to hide the button)
-  heroButton: { label: "Try the 60-second explainer", href: "/#60-seconds" },
+  // The big button on the first screen (null hides it)
+  // While 60 Seconds was on the site: { label: "Try the 60-second explainer", href: "/#60-seconds" }
+  heroButton: null,
 
   // Social links (nav, hero buttons, footer).
   // Names with icons: GitHub, LinkedIn, X, YouTube, Instagram, TikTok
@@ -44,6 +45,7 @@ const SITE = {
   // Card fields: eyebrow (small gold label), title, text, list (bullet points),
   // href (makes the card a link), linkLabel, color (accent, e.g. "#ff9de2"), wide (spans the whole row)
   // columns: 2 (default) or 3
+  // hidden: true takes a section off the site and out of the menu
   sections: [
     {
       id: "tennis",
@@ -112,6 +114,7 @@ const SITE = {
     {
       // Short interactive explanations. The full articles are in posts.js.
       id: "60-seconds",
+      hidden: true, // off the site for now; to bring it back, delete this line, the one in posts.js, and restore heroButton
       nav: "60 Seconds",
       title: "60 SECONDS",
       series: "ECONOMICS IN 60 SECONDS", // small gold label on the article pages
@@ -151,9 +154,10 @@ const SITE = {
       nav: "Books",
       title: "BOOKS",
       columns: 1,
-      // The 3D shelf. To add a book: put its cover in public/assets/books/ and copy a block.
-      // open: the one shown first. color and ink: the spine and its lettering.
-      // spine: only for long titles, splits the spine into lines. Sizes are in decimetres (2.1 = 21 cm).
+      // One big cover at a time. To add a book: put its cover in public/assets/books/ and copy a block.
+      // open: the one shown first. glow: the background, light and dark colour (keep them deep, the text is white).
+      // width and height: the size of the real book in decimetres (2.1 = 21 cm).
+      // spine, color, ink and thickness were for the 3D shelf (Bookshelf.jsx), which is not shown now.
       books: [
         {
           status: "JUST FINISHED",
@@ -163,6 +167,7 @@ const SITE = {
           spine: ["Contre l'oligarchie", "internationale"],
           color: "#f7f5f2", ink: "#cf1f33",
           height: 2, width: 1.47, thickness: 0.26,
+          glow: ["#b3182c", "#560914"],
         },
         {
           status: "READING NOW",
@@ -171,6 +176,7 @@ const SITE = {
           cover: "/assets/books/poor-economics.jpg",
           color: "#f1e8d2", ink: "#2a2a2a",
           height: 2.1, width: 1.4, thickness: 0.34,
+          glow: ["#2f62b5", "#112a5c"],
           open: true,
         },
         {
@@ -180,6 +186,7 @@ const SITE = {
           cover: "/assets/books/inner-game-of-tennis.jpg",
           color: "#dededc", ink: "#c9551f",
           height: 1.97, width: 1.3, thickness: 0.26,
+          glow: ["#a5481a", "#4d2009"],
         },
       ],
       credit: { text: "Covers from Open Library", href: "https://openlibrary.org" },
@@ -209,5 +216,7 @@ const SITE = {
   contactText: "Find me on GitHub.", // shown when email is empty
   footerNote: "",
 };
+
+SITE.sections = SITE.sections.filter((s) => !s.hidden);
 
 export default SITE;

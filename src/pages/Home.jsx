@@ -8,13 +8,14 @@ import Section from "../components/Section.jsx";
 import NightSky from "../components/NightSky.jsx";
 import Tennis from "../components/Tennis.jsx";
 import Economics from "../components/Economics.jsx";
+import Books from "../components/Books.jsx";
 import Featured from "../components/Featured.jsx";
 import About from "../components/About.jsx";
 import Cta from "../components/Cta.jsx";
 import Footer from "../components/Footer.jsx";
 
 // Sections with their own design. All the others use the standard cards.
-const DESIGNS = { tennis: Tennis, economics: Economics };
+const DESIGNS = { tennis: Tennis, economics: Economics, books: Books };
 
 // When the page opens at /#tennis etc., scroll there once everything has rendered.
 function useHashScroll() {

@@ -1,8 +1,9 @@
 // "Economics in 60 seconds" articles. Each one gets its own page at /<slug>.
 // The interactive card at the top of the page is the `explainer` in content.js.
-export default [
+const POSTS = [
   {
     slug: "can-aid-end-poverty",
+    hidden: true, // its page is off the site for now
     title: "Can aid end poverty?",
     description: "Poverty traps explained in 60 seconds, with a curve you can play with.",
     date: "December 2026",
@@ -32,3 +33,5 @@ export default [
     ],
   },
 ];
+
+export default POSTS.filter((p) => !p.hidden);
