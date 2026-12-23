@@ -99,12 +99,8 @@ export default function Section({ section }) {
             </p>
           </FadeIn>
         )}
-        {section.books ? <Bookshelf books={section.books} credit={section.credit} fallback={cardGrid} /> : cardGrid}
-        {section.explainer && (
-          <div className="mt-6">
-            <PovertyTrap explainer={section.explainer} />
-          </div>
-        )}
+        {section.books ? <Bookshelf books={section.books} credit={section.credit} fallback={cardGrid} /> : cards.length > 0 && cardGrid}
+        {section.explainer && <PovertyTrap explainer={section.explainer} />}
       </motion.div>
     </section>
   );

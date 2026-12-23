@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
 import { FadeIn, GOLD } from "./motion.jsx";
 
 // "Economics in 60 seconds": an S-shaped curve like the one in Poor Economics.
@@ -30,7 +31,9 @@ const lCurve = (x) => 0.1 + L_SIZE * (1 - Math.exp(-4 * x)); // the "inverted L"
 const tomorrow = (x, trap) => trap * sCurve(x) + (1 - trap) * lCurve(x);
 
 // All the wording comes from `explainer` in content.js
-export default function PovertyTrap({ explainer }) {
+// asPage: at the top of its own article, where the title is the page title and the link isn't needed
+export default function PovertyTrap({ explainer, asPage = false }) {
+  const Title = asPage ? "h1" : "h3";
   const box = useRef(null), axes = useRef(null), zone = useRef(null), diagonal = useRef(null), curve = useRef(null), trail = useRef(null);
   const handle = useRef(null), ball = useRef(null), trapOnly = useRef(null), tipLine = useRef(null);
   const tipLabel = useRef(null), zoneLabel = useRef(null), outLabel = useRef(null), sameLabel = useRef(null), xLabel = useRef(null), yLabel = useRef(null);
@@ -218,9 +221,9 @@ export default function PovertyTrap({ explainer }) {
           <div className="text-xs font-semibold md:text-sm" style={{ ...display, letterSpacing: "0.24em", color: GOLD }}>
             {explainer.eyebrow}
           </div>
-          <h3 className="mt-3 text-3xl font-extrabold text-white md:text-4xl" style={display}>
+          <Title className="mt-3 text-3xl font-extrabold text-white md:text-4xl" style={display}>
             {explainer.title}
-          </h3>
+          </Title>
           <div className="mt-6 min-h-[166px] md:min-h-[150px]" aria-live="polite">
             <p className="text-xl font-bold text-white" style={display}>{heading}</p>
             <p className="mt-2 leading-relaxed text-white/75">{text}</p>
@@ -274,9 +277,14 @@ export default function PovertyTrap({ explainer }) {
           </svg>
         </div>
 
-        <p className="border-t border-white/10 px-2 pt-5 text-sm leading-relaxed text-white/70 md:col-span-2 md:min-h-[66px] md:px-0">
-          {hasTrap ? explainer.notes.withTrap : explainer.notes.withoutTrap}
-        </p>
+        <div className="flex flex-col gap-5 border-t border-white/10 px-2 pt-5 md:col-span-2 md:min-h-[66px] md:flex-row md:items-start md:justify-between md:gap-10 md:px-0">
+          <p className="max-w-3xl text-sm leading-relaxed text-white/70">{hasTrap ? explainer.notes.withTrap : explainer.notes.withoutTrap}</p>
+          {explainer.link && !asPage && (
+            <Link href={explainer.link.href} className="w-fit shrink-0 rounded-full bg-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/25">
+              {explainer.link.label} →
+            </Link>
+          )}
+        </div>
       </div>
     </FadeIn>
   );

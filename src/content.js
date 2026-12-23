@@ -106,10 +106,18 @@ const SITE = {
           color: "#ff9de2",
         },
       ],
-      // The interactive poverty trap curve, shown under the cards. Delete this block to hide it.
+    },
+    {
+      // Short interactive explanations. The full articles are in posts.js.
+      id: "60-seconds",
+      nav: "60 Seconds",
+      title: "60 SECONDS",
+      series: "ECONOMICS IN 60 SECONDS", // small gold label on the article pages
+      intro: "Economics in 60 seconds: one question, one thing to play with, one minute to read.",
       explainer: {
-        eyebrow: "ECONOMICS IN 60 SECONDS",
+        eyebrow: "POVERTY TRAPS",
         title: "Can aid end poverty?",
+        link: { label: "Read the explanation", href: "/can-aid-end-poverty" }, // the article is in posts.js
         messages: {
           start: { heading: "Give some aid.", text: "This person is stuck on a low income. Drag the ball to the right, then let go." },
           faded: { heading: "Not quite enough.", text: "The aid covered today's needs, but it couldn't change tomorrow's income. Try giving more." },

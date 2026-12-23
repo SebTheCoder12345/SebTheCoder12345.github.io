@@ -4,6 +4,8 @@ import { Route, Switch, Redirect } from "wouter";
 import SITE from "./content.js";
 import Home from "./pages/Home.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
+import PostPage from "./pages/PostPage.jsx";
+import POSTS from "./posts.js";
 import "./index.css";
 
 document.title = SITE.title;
@@ -14,6 +16,11 @@ function App() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/about" component={AboutPage} />
+      {POSTS.map((post) => (
+        <Route key={post.slug} path={"/" + post.slug}>
+          <PostPage post={post} />
+        </Route>
+      ))}
       <Route>
         <Redirect to="/" replace />
       </Route>
