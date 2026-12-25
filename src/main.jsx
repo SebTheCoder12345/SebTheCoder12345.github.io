@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { MotionConfig } from "framer-motion";
 import { Route, Switch, Redirect } from "wouter";
 import SITE from "./content.js";
 import Home from "./pages/Home.jsx";
@@ -31,6 +32,9 @@ function App() {
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    {/* people who ask their device for less motion get fades without the slides */}
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
   </StrictMode>
 );

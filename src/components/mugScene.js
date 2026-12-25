@@ -68,18 +68,21 @@ export function createMug(stage) {
   };
   resize();
 
-  const panel = stage.parentElement; let target = 0, mouse = 0, time = 0, last = 0;
+  const panel = stage.parentElement; let target = 0, mouse = 0, time = 0, last = 0, prepared = false;
   const follow = (e) => { if (e.pointerType !== "mouse" || still) return; const b = panel.getBoundingClientRect(); target = (e.clientX - b.left) / b.width - 0.5; };
   const leave = () => { target = 0; };
   panel.addEventListener("pointermove", follow); panel.addEventListener("pointerleave", leave);
-  const frame = (ms) => { const dt = Math.min(0.05, (ms - last) / 1000); last = ms; if (!still) time += dt; mouse += (target - mouse) * (1 - Math.exp(-5 * dt)); move(time, mouse); renderer.render(scene, camera); };
+  const frame = (ms) => { if (!prepared) return; const dt = Math.min(0.05, (ms - last) / 1000); last = ms; if (!still) time += dt; mouse += (target - mouse) * (1 - Math.exp(-5 * dt)); move(time, mouse); renderer.render(scene, camera); };
+  // The graphics card prepares everything in the background; drawing starts after that
+  const ready = renderer.compileAsync(scene, camera).then(() => { prepared = true; frame(last); });
   const visible = new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)); visible.observe(stage);
   const sized = new ResizeObserver(resize); sized.observe(stage);
 
-  return () => {
+  const dispose = () => {
     visible.disconnect(); sized.disconnect(); renderer.setAnimationLoop(null);
     panel.removeEventListener("pointermove", follow); panel.removeEventListener("pointerleave", leave);
     scene.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } });
     pm.dispose(); renderer.dispose(); renderer.domElement.remove();
   };
+  return Object.assign(dispose, { ready });
 }

@@ -5,7 +5,7 @@ import Nav from "../components/Nav.jsx";
 import Hero from "../components/Hero.jsx";
 import Marquee from "../components/Marquee.jsx";
 import Section from "../components/Section.jsx";
-import NightSky from "../components/NightSky.jsx";
+import Moods from "../components/Moods.jsx";
 import Tennis from "../components/Tennis.jsx";
 import Economics from "../components/Economics.jsx";
 import Projects from "../components/Projects.jsx";
@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <div className="min-h-screen relative">
       <Background />
-      <NightSky target="tennis" />
+      <Moods />
       <div className="relative z-10">
         <Nav />
         <Hero />

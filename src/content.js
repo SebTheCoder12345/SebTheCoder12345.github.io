@@ -11,7 +11,8 @@ const SITE = {
   // Background video behind the whole site (an .mp4 in public/assets/).
   // Current: "Lake and mountains under clouds" by Nicky Pe on Pexels (free licence),
   // cut to an 18-second seamless loop. Set to null for a plain dark background.
-  background: "/assets/lake-loop.mp4",
+  // phone: the same video, smaller. still: its first picture, shown until the video plays.
+  background: { video: "/assets/lake-loop.mp4", phone: "/assets/lake-loop-small.mp4", still: "/assets/lake-still.jpg" },
 
   // ── Hero (top of the home page) ──
   name: "SÉBASTIEN",

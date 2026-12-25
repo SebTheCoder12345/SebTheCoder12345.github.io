@@ -3,20 +3,20 @@ import { motion, useScroll, useTransform } from "framer-motion";
 const EASE = [0.25, 0.1, 0.25, 1];
 
 const OFFSETS = {
-  up: { y: 60, x: 0 },
-  down: { y: -60, x: 0 },
-  left: { x: 60, y: 0 },
-  right: { x: -60, y: 0 },
+  up: { y: 24, x: 0 },
+  down: { y: -24, x: 0 },
+  left: { x: 24, y: 0 },
+  right: { x: -24, y: 0 },
 };
 
-// Fades its children in (and slides them 60px) the first time they scroll into view.
+// Fades its children in (and slides them a little) the first time they scroll into view.
 export function FadeIn({ children, delay = 0, direction = "up", className = "" }) {
   return (
     <motion.div
       initial={{ opacity: 0, ...OFFSETS[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      transition={{ duration: 0.5, delay, ease: EASE }}
       className={className}
     >
       {children}

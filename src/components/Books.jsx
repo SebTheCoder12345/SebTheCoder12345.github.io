@@ -28,6 +28,9 @@ export default function Books({ section }) {
     moved.current = true;
   }, [on]);
 
+  // The lake behind takes the colour of the open book (.dim in look.css)
+  useEffect(() => { document.documentElement.style.setProperty("--book", book.glow[0]); }, [book]);
+
   return (
     <section id={section.id} className="f-section">
       <FadeIn>

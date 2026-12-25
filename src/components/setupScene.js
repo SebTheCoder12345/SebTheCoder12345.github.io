@@ -27,7 +27,7 @@ export function createSetup(stage) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.NeutralToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; /* nothing on the desk moves: draw the shadows once */ renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.toneMapping = T.NeutralToneMapping;
   stage.appendChild(renderer.domElement);
   const scene = new T.Scene(), random = rng(11), pm = new T.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = M.env;
@@ -116,7 +116,7 @@ export function createSetup(stage) {
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 8, bottom: -8, near: 1, far: 30 }); sun.shadow.radius = 6; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; scene.add(sun);
 
   const cam = new T.PerspectiveCamera(24, 1, 0.1, 80), look = new T.Vector2(), now = new T.Vector2(), AT = [0.6, 1.75, 0], EYE = [0.6, 5.4, 18];
-  let dirty = true, t = 0, last = 0, seen = false;
+  let dirty = true, t = 0, last = 0, seen = false, prepared = false;
   function size() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     const phone = w < 600; renderer.setSize(w, h, false); cam.aspect = w / h;
@@ -132,13 +132,17 @@ export function createSetup(stage) {
     const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
     if (seen && t < 4) { t = still ? 9 : t + dt; screens.forEach((s) => s(t)); dirty = true; }
     if (now.distanceTo(look) > 0.001) { now.lerp(look, 1 - Math.exp(-4 * dt)); dirty = true; }
-    if (!dirty) return; dirty = false;
+    if (!dirty || !prepared) return; dirty = false;
     cam.position.set(EYE[0] + now.x * 3, EYE[1] - now.y * 1.2, EYE[2]); cam.lookAt(...AT); renderer.render(scene, cam);
   }
+  // The graphics card prepares everything in the background; drawing starts after that
+  size();
+  const ready = renderer.compileAsync(scene, cam).then(() => { prepared = dirty = true; frame(last); });
   const io = new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.4) seen = true; dirty = true; renderer.setAnimationLoop(e.isIntersecting ? frame : null); }, { threshold: [0, 0.45] }); io.observe(stage);
   const ro = new ResizeObserver(() => { size(); frame(last); }); ro.observe(stage);
-  return () => { io.disconnect(); ro.disconnect(); panel.removeEventListener("pointermove", move); panel.removeEventListener("pointerleave", leave); renderer.setAnimationLoop(null);
+  const dispose = () => { io.disconnect(); ro.disconnect(); panel.removeEventListener("pointermove", move); panel.removeEventListener("pointerleave", leave); renderer.setAnimationLoop(null);
     scene.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } });
     pm.dispose(); renderer.dispose(); renderer.domElement.remove();
   };
+  return Object.assign(dispose, { ready });
 }
